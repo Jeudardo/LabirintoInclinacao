@@ -88,9 +88,9 @@ LabirintoInclinacao/
 ## Como Abrir, Compilar e Testar
 
 1. **Abrir no Android Studio:**
-   - Selecione **File > Open** e aponte para a pasta `LabirintoInclinacao`.
-   - Caso não tenha o wrapper `gradlew` gerado ainda, o próprio Android Studio configurará o Gradle Sync automaticamente (ou execute **Tools > Android > Sync Project with Gradle Files**).
-   - *Nota sobre ícones:* Caso crie o projeto a partir de um template vazio no Android Studio, mantenha a pasta `res/mipmap-*` gerada pelo template para `@mipmap/ic_launcher` e `@mipmap/ic_launcher_round`.
+   - Selecione **File > Open** e aponte para a **pasta raiz** do projeto (`LabirintoInclinacao` ou `LabirintoInclinacao-main`, onde fica o `settings.gradle.kts`) — **não abra a subpasta `app/` diretamente**.
+   - O projeto já inclui `gradle/wrapper/gradle-wrapper.properties` (Gradle 9.3.0 + AGP 8.4.1) e `android.overridePathCheck=true` no `gradle.properties` para evitar bloqueio quando o caminho do usuário no Windows possui acentos (ex.: `João Eduardo`).
+   - Aguarde o **Gradle Sync** concluir automaticamente.
 
 2. **Testes em Dispositivo Físico (Recomendado para Acelerômetro):**
    - Ative as **Opções do Desenvolvedor** e a **Depuração USB** no smartphone Android.
