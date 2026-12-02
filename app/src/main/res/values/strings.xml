@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Labirinto por Inclinação</string>
+    <string name="titulo_jogo">Labirinto em Jogo</string>
+    <string name="titulo_ranking">Ranking de Recordes</string>
+    <string name="titulo_perfil">Perfil e Avatar</string>
+    <string name="btn_jogar">Jogar Agora</string>
+    <string name="btn_ranking">Ver Ranking</string>
+    <string name="btn_perfil">Perfil e Câmera</string>
+    <string name="btn_reiniciar">Reiniciar</string>
+    <string name="btn_pausar">Pausar</string>
+    <string name="btn_retomar">Retomar</string>
+    <string name="btn_tirar_foto">Tirar Foto do Avatar</string>
+    <string name="btn_salvar_perfil">Salvar Perfil</string>
+    <string name="btn_limpar_ranking">Limpar Todos os Recordes</string>
+    <string name="ranking_vazio">Nenhum recorde registrado ainda. Conclua uma fase para aparecer aqui!</string>
+</resources>

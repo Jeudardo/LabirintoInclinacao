@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Paredes estilizadas do labirinto -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,28h52v8h-44v36h36v-20h-16v-8h24v36h-52z" />
+    <!-- Bolinha dourada -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M54,54m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+</vector>
