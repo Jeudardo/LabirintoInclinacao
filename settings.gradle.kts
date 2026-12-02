@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "LabirintoInclinacao"
+rootProject.name = "LabirintoTilt"
 include(":app")

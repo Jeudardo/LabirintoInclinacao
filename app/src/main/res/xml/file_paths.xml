@@ -4,4 +4,7 @@
     <external-files-path
         name="avatares_labirinto"
         path="Pictures" />
+    <files-path
+        name="avatares_labirinto_interno"
+        path="Pictures" />
 </paths>

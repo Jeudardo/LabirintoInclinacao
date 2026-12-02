@@ -1,10 +1,27 @@
 <resources>
-    <color name="primary">#1565C0</color>
-    <color name="primary_dark">#0D47A1</color>
-    <color name="accent">#FFB300</color>
-    <color name="background_screen">#F5F7FA</color>
-    <color name="card_surface">#FFFFFF</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#607D8B</color>
-    <color name="danger">#D32F2F</color>
+    <color name="primary">#FF6B35</color>
+    <color name="primary_dark">#D94A16</color>
+    <color name="accent">#FFC93C</color>
+    <color name="secondary">#3D5AFE</color>
+
+    <color name="background_screen">#FFF8F0</color>
+    <color name="background_gradient_start">#FFF3D6</color>
+    <color name="background_gradient_end">#FFD9C2</color>
+    <color name="card_surface">#FFFFFFFF</color>
+    <color name="card_soft">#FFFFF3E6</color>
+
+    <color name="text_primary">#2B2140</color>
+    <color name="text_secondary">#7A6F8A</color>
+    <color name="text_on_primary">#FFFFFFFF</color>
+    <color name="danger">#E53935</color>
+    <color name="success">#43A047</color>
+
+    <color name="coin_gold">#FFC107</color>
+    <color name="coin_dark">#E09B00</color>
+
+    <color name="level_easy">#66BB6A</color>
+    <color name="level_medium">#42A5F5</color>
+    <color name="level_hard">#FF7043</color>
+    <color name="level_insane">#AB47BC</color>
+    <color name="level_locked">#D9D2E0</color>
 </resources>

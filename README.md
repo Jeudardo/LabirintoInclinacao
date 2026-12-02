@@ -1,107 +1,68 @@
-# Labirinto por Inclinação (Tilt Maze)
+# Labirinto Tilt 🎮
 
-Projeto Final Individual — **Programação III**  
-**Curso:** Sistemas de Informação — UEMG Passos  
-**Stack:** Java Nativo • Android Studio • Gradle Kotlin DSL (`build.gradle.kts`)
+Um jogo casual para Android em que você guia uma bolinha por labirintos gerados
+aleatoriamente apenas inclinando o celular. Colete moedas, desbloqueie fases e
+personalize tudo na loja.
 
----
+## O que tem no jogo
 
-## Visão Geral do Projeto
+- **30 fases com mapas aleatórios** — cada fase sorteia um labirinto novo, com
+  tamanho e quantidade de buracos que aumentam aos poucos.
+- **3 moedas por fase** — as moedas ficam guardadas no seu perfil e podem ser
+  gastas na loja. Toda fase tem um caminho garantido até a estrela e até cada
+  moeda.
+- **Progressão** — ao chegar na estrela, a próxima fase é desbloqueada.
+- **Loja completa**:
+  - 5 bolinhas coloridas por 5 moedas cada;
+  - 3 bolinhas com textura (listras, xadrez e poá) por 10 moedas cada;
+  - 4 rastros especiais (brilho, fogo, arco-íris e estelar) por 10 moedas cada;
+  - 5 temas de mapa (neon, floresta, doce, espaço e vulcão) por 20 moedas cada;
+  - martelo, pedra e cola por 2 moedas cada.
+- **Itens utilizáveis**:
+  - 🔨 **Martelo** quebra um trecho de parede;
+  - 🪨 **Pedra** tampa um buraco;
+  - 🧴 **Cola** deixa a bolinha firme, sem deslizar.
+- **Perfil local** — escolha seu apelido e, se quiser, use uma foto sua como
+  textura da bolinha. O nome aparece somente no seu aparelho.
+- **Controles** — acelerômetro em aparelhos físicos e modo de arrastar o dedo
+  para emuladores ou aparelhos sem sensor.
 
-O **Labirinto por Inclinação** é um jogo mobile 2D nativo em Java no qual o jogador guia uma bolinha através de labirintos com diferentes níveis de dificuldade (**Fácil**, **Médio** e **Difícil**) apenas inclinando o smartphone. A arquitetura consolida todos os padrões e APIs trabalhados ao longo da disciplina de Programação III (*Calculadora*, *AppCadProdutos*, *SimplePaint*, *AppUseCamera*, *SmartWalk* e *LembreteInteligente*).
+## Como jogar
 
-### Funcionalidades Principais
-- **Física e Renderização 2D Customizada:** Labirintos desenhados via `Canvas`, `Paint` (`FILL`, `STROKE`, `setAntiAlias(true)`) e `Path`, com detecção contínua de colisão por eixo, atrito, restituição, buracos/armadilhas e estrela de chegada.
-- **Controle por Acelerômetro:** Leitura contínua do `Sensor.TYPE_ACCELEROMETER` com filtro passa-baixa para movimento suave, respeitando o ciclo de vida (`registerListener` em `onResume` e `unregisterListener` em `onPause`). Inclui fallback opcional por toque para testes em emulador.
-- **Persistência Local (SQLite + DAO):** Armazenamento local de recordes (jogador, tempo em ms, fase, data/hora e foto de avatar) usando `SQLiteOpenHelper`, `ContentValues` e `Cursor`.
-- **Ranking Interativo:** Listagem ordenada por menor tempo em `ListView` com `ArrayAdapter` customizado, filtro por fase e menu de contexto (`onCreateContextMenu`) para exclusão individual ou limpeza total.
-- **Personalização com Câmera:** Captura de foto real via `MediaStore.ACTION_IMAGE_CAPTURE` e `FileProvider` (com permissão `CAMERA` em tempo de execução), usada no avatar do ranking e opcionalmente como textura circular da bolinha dentro do labirinto.
-- **Notificação de Novo Recorde:** Disparo de notificação de alta prioridade (`NotificationChannel` + `PendingIntent`) ao superar o melhor tempo da fase, com verificação de permissão `POST_NOTIFICATIONS` no Android 13+ (API 33+).
+1. Abra **Jogar Agora** e escolha uma fase liberada.
+2. Incline o celular para movimentar a bolinha.
+3. Desvie dos buracos, colete moedas e alcance a estrela.
+4. Use os itens da barra inferior quando precisar de uma ajuda.
+5. Volte ao menu para visitar a loja e trocar o visual.
 
----
+## Como compilar
 
-## Mapeamento de Recursos da Disciplina
+Requisitos:
 
-A tabela abaixo mapeia cada recurso exigido na atividade à classe Java exata onde ele foi implementado:
+- Android Studio com JDK 17;
+- Android SDK 34.
 
-| Recurso Exigido | Projeto de Referência | Classe(s) Java de Implementação | Principais APIs / Métodos Utilizados |
-| :--- | :--- | :--- | :--- |
-| **Fundamentos de UI e Eventos** | *Calculadora* | `MainActivity`, `GameActivity`, `RankingActivity`, `PerfilActivity` | `AppCompatActivity`, `setContentView(...)`, `findViewById(...)`, `View.OnClickListener` |
-| **Navegação Multi-Activity (Intents)** | *AppCadProdutos* | `MainActivity`, `GameActivity`, `RankingActivity`, `PerfilActivity`, `JogadorConfigModel` | `Intent`, `putExtra(...)`, `getSerializableExtra(...)`, `ActivityResultLauncher` |
-| **Persistência SQLite / Padrão DAO** | *AppCadProdutos* | `RecordeDAO`, `RecordeModel`, `RankingActivity`, `RecordeAdapter` | `SQLiteOpenHelper`, `ContentValues`, `Cursor`, `rawQuery`, `ListView`, `ArrayAdapter`, `onCreateContextMenu` |
-| **Gráficos Customizados (Canvas)** | *SimplePaint* | `LabirintoView` | `View`, `onDraw(Canvas)`, `onSizeChanged(...)`, `Paint`, `Path`, `invalidate()`, `onTouchEvent(...)` |
-| **Sensores de Movimento** | *SmartWalk* | `GameActivity`, `LabirintoView` | `SensorManager`, `Sensor.TYPE_ACCELEROMETER`, `SensorEventListener`, `onResume()`, `onPause()`, `onSensorChanged(...)` |
-| **Câmera e Permissões** | *AppUseCamera* | `PerfilActivity` | `Manifest.permission.CAMERA`, `ContextCompat.checkSelfPermission`, `FileProvider.getUriForFile`, `MediaStore.ACTION_IMAGE_CAPTURE`, `getExternalFilesDir` |
-| **Notificações do Sistema** | *LembreteInteligente* | `NotificacaoHelper`, `MainActivity`, `GameActivity` | `NotificationChannel`, `NotificationCompat.Builder`, `NotificationManager`, `PendingIntent`, `POST_NOTIFICATIONS` (API 33+) |
+Pelo Android Studio, abra a pasta raiz do projeto (onde fica o
+`settings.gradle.kts`) e aguarde o Gradle Sync.
 
----
+Pela linha de comando:
 
-## Estrutura de Pacotes e Arquivos
-
-```text
-LabirintoInclinacao/
-├── .gitignore
-├── README.md
-├── build.gradle.kts
-├── settings.gradle.kts
-├── gradle.properties
-└── app/
-    ├── build.gradle.kts
-    └── src/main/
-        ├── AndroidManifest.xml
-        ├── java/br/edu/uemg/labirintoinclinacao/
-        │   ├── activities/
-        │   │   ├── MainActivity.java
-        │   │   ├── GameActivity.java
-        │   │   ├── RankingActivity.java
-        │   │   ├── PerfilActivity.java
-        │   │   └── RecordeAdapter.java
-        │   ├── dao/
-        │   │   └── RecordeDAO.java
-        │   ├── model/
-        │   │   ├── JogadorConfigModel.java
-        │   │   └── RecordeModel.java
-        │   ├── util/
-        │   │   └── NotificacaoHelper.java
-        │   └── view/
-        │       └── LabirintoView.java
-        └── res/
-            ├── drawable/
-            │   ├── ic_avatar_placeholder.xml
-            │   └── ic_trophy_notification.xml
-            ├── layout/
-            │   ├── activity_main.xml
-            │   ├── activity_game.xml
-            │   ├── activity_ranking.xml
-            │   ├── activity_perfil.xml
-            │   └── item_recorde.xml
-            ├── values/
-            │   ├── colors.xml
-            │   ├── strings.xml
-            │   └── themes.xml
-            └── xml/
-                └── file_paths.xml
+```bat
+gradlew.bat :app:assembleDebug
 ```
 
----
+O APK de debug é gerado em `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Como Abrir, Compilar e Testar
+## Estrutura principal
 
-1. **Abrir no Android Studio:**
-   - Selecione **File > Open** e aponte para a **pasta raiz** do projeto (`LabirintoInclinacao` ou `LabirintoInclinacao-main`, onde fica o `settings.gradle.kts`) — **não abra a subpasta `app/` diretamente**.
-   - O projeto já inclui `gradle/wrapper/gradle-wrapper.properties` (Gradle 9.3.0 + AGP 8.4.1) e `android.overridePathCheck=true` no `gradle.properties` para evitar bloqueio quando o caminho do usuário no Windows possui acentos (ex.: `João Eduardo`).
-   - Aguarde o **Gradle Sync** concluir automaticamente.
+```text
+app/src/main/java/com/labirintotilt/game/
+├── activities/   Menu, fases, partida, loja e perfil
+├── model/        Catálogo da loja e gerador de labirintos
+├── util/         Preferências locais do jogador
+└── view/         Renderização, física e prévias dos cosméticos
+```
 
-2. **Testes em Dispositivo Físico (Recomendado para Acelerômetro):**
-   - Ative as **Opções do Desenvolvedor** e a **Depuração USB** no smartphone Android.
-   - Conecte via USB e execute o app em `Run 'app'`.
-   - Valide em dispositivo físico:
-     1. Inclinação nos 4 sentidos (esquerda, direita, cima, baixo) e suavidade do movimento.
-     2. Bloqueio da orientação em retrato (`portrait`) durante a partida na `GameActivity`.
-     3. Liberação de bateria/sensor ao minimizar o app (`onPause` -> `unregisterListener`) e retomada ao voltar (`onResume`).
-     4. Captura de foto real na `PerfilActivity` e exibição circular na bolinha.
-     5. Recebimento da notificação ao bater o primeiro recorde ou superar o melhor tempo da fase (Android 13+ exige aceitar a permissão na primeira abertura).
-
-3. **Testes no Emulador Android Studio:**
-   - Utilize **Extended Controls (`...`) > Virtual sensors > Accelerometer** para simular inclinações no emulador.
-   - Se o perfil do emulador não expuser acelerômetro físico, a `GameActivity` habilita automaticamente o fallback por toque (`onTouchEvent`) na `LabirintoView`.
+O projeto usa Java nativo, `Canvas`/`Paint` para o desenho do jogo,
+`SensorManager` para o acelerômetro, `SharedPreferences` para o progresso e
+`FileProvider` para a foto do perfil.
